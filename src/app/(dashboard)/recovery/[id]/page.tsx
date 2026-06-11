@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { RecoveryWorkflowPanel } from "@/components/recovery/recovery-workflow-panel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -64,13 +65,19 @@ export default async function RecoveryDetailPage({
         </div>
       )}
 
+      <RecoveryWorkflowPanel
+        loanId={rec.loanId}
+        lenderId={rec.lenderId}
+        loanNumber={rec.loan.loanNumber}
+      />
+
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
           <Card>
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
                 <Bot className="h-4 w-4 text-primary" />
-                AI Analysis
+                Stored AI Analysis
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">

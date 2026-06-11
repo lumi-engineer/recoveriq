@@ -42,6 +42,12 @@ export const recoveryActionLabels: Record<RecoveryAction, string> = {
   collections_referral: "Collections Referral",
 };
 
+export const aiActionLabels: Record<string, string> = {
+  remind: "Remind",
+  renegotiate: "Renegotiate",
+  escalate: "Escalate",
+};
+
 export const auditActionLabels: Record<string, string> = {
   login: "Login",
   view: "View",

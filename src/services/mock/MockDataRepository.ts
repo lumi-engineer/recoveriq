@@ -1,5 +1,4 @@
 import {
-  mockAuditLogs,
   mockBorrowers,
   mockLoans,
   mockPayments,
@@ -7,6 +6,7 @@ import {
   mockRules,
   mockLenders,
 } from "@/data/mock";
+import { getAuditLogs } from "@/data/mock/runtime-store";
 import type { IDataRepository } from "@/services/interfaces/IDataRepository";
 import type { AuditLog } from "@/types/audit";
 import type { Borrower, BorrowerWithLoans } from "@/types/borrower";
@@ -299,7 +299,7 @@ export class MockDataRepository implements IDataRepository {
     lenderId: string,
     filters: ListFilters = {}
   ): Promise<PaginatedResult<AuditLog>> {
-    let items = mockAuditLogs.filter((a) => a.lenderId === lenderId);
+    let items = getAuditLogs().filter((a) => a.lenderId === lenderId);
 
     if (filters.search) {
       const q = filters.search.toLowerCase();
